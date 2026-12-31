@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      TerraLens · Compare red and near-infrared grids, inspect NDVI change and
+      export a region.
+    </title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img class="logo" src="mark.svg" alt="" />TerraLens
+      </div>
+      <div class="row">
+        <button id="reset">Reset scene</button
+        ><button id="import">Open grid ↑</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="bar">
+        <div>
+          <div class="tag" id="meta"></div>
+          <h1 id="title">Cold Springs, Colorado</h1>
+        </div>
+        <div class="row" id="tabs">
+          <button data-layer="diff">NDVI change</button
+          ><button data-layer="swipe">Swipe</button
+          ><button data-layer="a">Before</button
+          ><button data-layer="b">After</button>
+        </div>
+      </div>
+      <div class="grid">
+        <section class="panel scene">
+          <div id="map">
+            <canvas id="raster" aria-label="Vegetation change raster"></canvas>
+            <div id="box"></div>
+            <div id="marker"></div>
+            <div id="divider"></div>
+            <span id="north">↑ N</span>
+          </div>
+          <div class="bar pad">
+            <span id="readout" class="mono"
+              >Drag to select an area · Click to sample</span
+            ><button id="full">Full extent</button>
+          </div>
+          <label class="row" id="swipe"
+            >Before
+            <input id="cut" type="range" min="0" max="100" value="50" />
+            After</label
+          >
+          <div class="bar pad legend">
+            <small id="lo"></small>
+            <div id="colors"></div>
+            <small id="hi"></small><small>▧ Masked</small>
+          </div>
+        </section>
+        <aside class="panel">
+          <div class="bar">
+            <h2>Region report</h2>
+            <small class="mono" id="cell"></small>
+          </div>
+          <p id="scope"></p>
+          <div id="stats"></div>
+          <h3>Change distribution</h3>
+          <div id="hist"></div>
+          <div class="bar">
+            <small>−1</small><small>0</small><small>+1</small>
+          </div>
+          <label class="bar" for="limit"
+            >Flag drops of at least <b class="mono" id="level"></b></label
+          ><input
+            id="limit"
+            type="range"
+            min="5"
+            max="80"
+            step="5"
+            value="20"
+          />
+          <p id="flagged"></p>
+          <div class="row">
+            <button id="csv" class="primary">↓ CSV report</button
+            ><button id="image">↓ Raster PNG</button>
+          </div>
+          <details>
+            <summary>Methods &amp; limits</summary>
+            <p>
+              NDVI = (NIR − red) / (NIR + red). Change = after − before. Only
+              pairs with valid measurements contribute. Outer histogram bins
+              include values beyond ±1. A decline alone cannot identify its
+              cause.
+            </p>
+          </details>
+        </aside>
+      </div>
+      <p class="muted" id="source">
+        Landsat 8 · USGS via CU Boulder Earth Lab · 7 and 23 July 2016 · Clear
+        land pixels only · UTM 13N
+      </p>
+      <dialog>
+        <div class="bar">
+          <h2>Local band data</h2>
+          <button id="close">Close</button>
+        </div>
+        <p>
+          Load aligned, north-up grids of surface reflectance. Use the same
+          scale for red and near infrared. Mark missing or cloudy pixels with
+          −1.
+        </p>
+        <button id="sample">↓ Download example JSON</button
+        ><input type="file" id="file" aria-label="Choose grid" accept=".json" />
+        <p role="alert" id="error"></p>
+      </dialog>
+      <footer class="bar">
+        <span>Local portfolio demo · No uploads to a server</span
+        ><a href="https://github.com/samuelnnorto-crypto/terralens"
+          >Source &amp; guide / 中文说明 ↗</a
+        >
+      </footer>
+    </main>
+    <div role="status" id="notice"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
